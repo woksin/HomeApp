@@ -9,7 +9,7 @@
     <ItemGroup>
         <PackageVersion Include="Cratis.Fundamentals" Version="7.0.0" />
         <PackageVersion Include="Cratis.Metrics.Roslyn" Version="7.0.0" />
-        <PackageVersion Include="Cratis.Applications" Version="17.7.0" />
+        <PackageVersion Include="Cratis.Applications" Version="17.8.1" />
         <PackageVersion Include="Cratis.Applications.MongoDB" Version="$(CratisApplicationsVersion)" />
         <PackageVersion Include="Cratis.Applications.Orleans" Version="$(CratisApplicationsVersion)" />
         <PackageVersion Include="Cratis.Applications.Orleans.MongoDB" Version="$(CratisApplicationsVersion)" />
