@@ -24,7 +24,7 @@
         "@cratis/applications.vite": "17.2.1",
         "allotment": "1.20.4",
         "echarts": "6.0.0",
-        "mobx": "6.13.7",
+        "mobx": "6.15.0",
         "mobx-react": "9.2.0",
         "primeicons": "7.0.0",
         "primereact": "10.9.7",
