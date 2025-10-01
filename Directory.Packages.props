@@ -1,7 +1,7 @@
 <Project>
     <PropertyGroup>
         <CratisApplicationsVersion>17.7.0</CratisApplicationsVersion>
-        <CratisChronicleVersion>14.0.9</CratisChronicleVersion>
+        <CratisChronicleVersion>14.0.14</CratisChronicleVersion>
     </PropertyGroup>
     <PropertyGroup>
         <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
