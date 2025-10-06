@@ -21,7 +21,7 @@
         "@cratis/applications": "17.2.1",
         "@cratis/applications.react": "17.2.1",
         "@cratis/applications.react.mvvm": "17.2.1",
-        "@cratis/applications.vite": "17.2.1",
+        "@cratis/applications.vite": "17.14.0",
         "allotment": "1.20.4",
         "echarts": "6.0.0",
         "mobx": "6.13.7",
