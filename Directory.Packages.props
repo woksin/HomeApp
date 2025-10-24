@@ -1,6 +1,6 @@
 <Project>
     <PropertyGroup>
-        <CratisApplicationsVersion>17.7.0</CratisApplicationsVersion>
+        <CratisApplicationsVersion>17.18.2</CratisApplicationsVersion>
         <CratisChronicleVersion>14.0.9</CratisChronicleVersion>
     </PropertyGroup>
     <PropertyGroup>
