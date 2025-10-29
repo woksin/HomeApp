@@ -7,7 +7,7 @@
         <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
     </PropertyGroup>
     <ItemGroup>
-        <PackageVersion Include="Cratis.Fundamentals" Version="7.0.0" />
+        <PackageVersion Include="Cratis.Fundamentals" Version="7.2.1" />
         <PackageVersion Include="Cratis.Metrics.Roslyn" Version="7.0.0" />
         <PackageVersion Include="Cratis.Applications" Version="17.7.0" />
         <PackageVersion Include="Cratis.Applications.MongoDB" Version="$(CratisApplicationsVersion)" />
