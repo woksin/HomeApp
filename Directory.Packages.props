@@ -20,7 +20,7 @@
         <PackageVersion Include="Cratis.Chronicle.XUnit" Version="$(CratisChronicleVersion)" />
         <PackageVersion Include="Cratis.Chronicle.XUnit.Integration" Version="$(CratisChronicleVersion)" />
         <PackageVersion Include="Cratis.Chronicle.InProcess" Version="$(CratisChronicleVersion)" />
-        <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="9.0.9" />
+        <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="9.0.10" />
         <!-- Analysis -->
         <PackageVersion Include="Microsoft.CodeAnalysis.CSharp.CodeStyle" Version="4.14.0" />
         <PackageVersion Include="Microsoft.CodeAnalysis.NetAnalyzers" Version="9.0.0" />
