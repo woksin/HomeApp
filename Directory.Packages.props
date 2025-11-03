@@ -7,9 +7,9 @@
         <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
     </PropertyGroup>
     <ItemGroup>
-        <PackageVersion Include="Cratis.Fundamentals" Version="7.0.0" />
+        <PackageVersion Include="Cratis.Fundamentals" Version="7.2.1" />
         <PackageVersion Include="Cratis.Metrics.Roslyn" Version="7.0.0" />
-        <PackageVersion Include="Cratis.Applications" Version="17.7.0" />
+        <PackageVersion Include="Cratis.Applications" Version="17.22.10" />
         <PackageVersion Include="Cratis.Applications.MongoDB" Version="$(CratisApplicationsVersion)" />
         <PackageVersion Include="Cratis.Applications.Orleans" Version="$(CratisApplicationsVersion)" />
         <PackageVersion Include="Cratis.Applications.Orleans.MongoDB" Version="$(CratisApplicationsVersion)" />
@@ -20,7 +20,7 @@
         <PackageVersion Include="Cratis.Chronicle.XUnit" Version="$(CratisChronicleVersion)" />
         <PackageVersion Include="Cratis.Chronicle.XUnit.Integration" Version="$(CratisChronicleVersion)" />
         <PackageVersion Include="Cratis.Chronicle.InProcess" Version="$(CratisChronicleVersion)" />
-        <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="9.0.9" />
+        <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="9.0.10" />
         <!-- Analysis -->
         <PackageVersion Include="Microsoft.CodeAnalysis.CSharp.CodeStyle" Version="4.14.0" />
         <PackageVersion Include="Microsoft.CodeAnalysis.NetAnalyzers" Version="9.0.0" />
