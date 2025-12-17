@@ -1,13 +1,13 @@
 <Project>
     <PropertyGroup>
         <CratisApplicationsVersion>17.7.0</CratisApplicationsVersion>
-        <CratisChronicleVersion>14.0.9</CratisChronicleVersion>
+        <CratisChronicleVersion>14.13.10</CratisChronicleVersion>
     </PropertyGroup>
     <PropertyGroup>
         <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
     </PropertyGroup>
     <ItemGroup>
-        <PackageVersion Include="Cratis.Fundamentals" Version="7.0.0" />
+        <PackageVersion Include="Cratis.Fundamentals" Version="7.2.8" />
         <PackageVersion Include="Cratis.Metrics.Roslyn" Version="7.0.0" />
         <PackageVersion Include="Cratis.Applications" Version="17.7.0" />
         <PackageVersion Include="Cratis.Applications.MongoDB" Version="$(CratisApplicationsVersion)" />
