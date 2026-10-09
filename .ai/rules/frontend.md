@@ -1,9 +1,9 @@
 ---
-applyTo: "**/*.ts,**/*.tsx,**/*.css"
+applyTo: '**/*.ts,**/*.tsx,**/*.css'
 paths:
-  - "**/*.ts"
-  - "**/*.tsx"
-  - "**/*.css"
+    - '**/*.ts'
+    - '**/*.tsx'
+    - '**/*.css'
 name: Frontend
 description: TypeScript style, the Vite host layout, module aliases, Tailwind v4 tokens and the theming contract.
 ---
@@ -12,13 +12,13 @@ description: TypeScript style, the Vite host layout, module aliases, Tailwind v4
 
 ## Layout
 
-| Path | What it is |
-|---|---|
-| `Source/Varde/.frontend/` | the Vite host — `vite.config.ts`, `tsconfig.json`, `index.html`, `index.css`, `App.tsx`, `index.tsx`. Nothing else. |
-| `Source/Varde/Components/` | the design system: primitives, `CommandForm/` fields, `cn`, `styles`, one barrel `index.ts` |
-| `Source/Varde/DesignSystem/` | `tokens.css`, `homePtPreset.ts` (PrimeReact pass-through), `useTheme.ts`, the provider |
-| `Source/Varde/Locales/` | the string trees and `Strings.ts` — see [`localization.md`](localization.md) |
-| `Source/Varde/<Module>/…/<Slice>/` | the generated proxy and the slice's own `.tsx` |
+| Path                               | What it is                                                                                                |
+| ---------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `Source/Varde/.frontend/`          | the Vite host — config, entry points, styles, and the narrow `compile.mjs` Cratis-proxy diagnostic guard. |
+| `Source/Varde/Components/`         | the design system: primitives, `CommandForm/` fields, `cn`, `styles`, one barrel `index.ts`               |
+| `Source/Varde/DesignSystem/`       | `tokens.css`, `homePtPreset.ts` (retained PrimeReact-island pass-through), `useTheme.ts`, the provider    |
+| `Source/Varde/Locales/`            | the string trees and `Strings.ts` — see [`localization.md`](localization.md)                              |
+| `Source/Varde/<Module>/…/<Slice>/` | the generated proxy and the slice's own `.tsx`                                                            |
 
 The host lives in a **dot directory on purpose**: no `*` or `**` glob matches a path segment
 starting with `.`, so no wildcard anywhere in the repo can accidentally compile, lint or bundle the
@@ -45,12 +45,12 @@ command serialization; duplicate React crashes hooks outright. Do not remove ent
   imported and registered in `eslint.config.mjs:125`, and the `no-null/no-null` rule is **never
   switched on** — a planted `export const lintProbe = null;` passes `yarn lint` clean. This file
   claimed the plugin "is enabled", which was true of the import and false of the enforcement.
-  ⚠️ Turning it on is a real change, and a **growing** one: this line said *fourteen files reference
-  `null` today* and the count is **41** hand-written `.ts`/`.tsx` files as of 2026-08-11. The
+  ⚠️ Turning it on is a real change, and a **growing** one: this line said _fourteen files reference
+  `null` today_ and the count is **41** hand-written `.ts`/`.tsx` files as of 2026-08-11. The
   enforcement half is still true — `no-null/no-null` appears in no `rules` block — but the sentence
   arguing "it is a small change" no longer does, and that half is the one somebody will act on. Until
   somebody does, treat it as a preference a reviewer enforces.
-- Never `export default` except where a module genuinely *is* one thing (`App`, the locale trees,
+- Never `export default` except where a module genuinely _is_ one thing (`App`, the locale trees,
   `strings`).
 - `import type { … }` for type-only imports.
 - Decorators and metadata are on (`experimentalDecorators`, `emitDecoratorMetadata`) because the
@@ -58,8 +58,8 @@ command serialization; duplicate React crashes hooks outright. Do not remove ent
 
 ## Styling
 
-Tailwind v4, configured entirely in CSS. `index.css` imports `tailwindcss` then
-`DesignSystem/tokens.css` and declares its `@source` roots.
+Tailwind v4, configured entirely in CSS. `index.css` imports Components tokens and structure,
+`tailwindcss`, then `DesignSystem/tokens.css`, and declares its `@source` roots.
 
 - **Every value comes from a `--home-*` token.** Never a hex colour, never a raw `px` for spacing or
   radius, never a hard-coded duration. The token families are `home-surface`, `home-text-*`,
@@ -82,26 +82,41 @@ Tailwind v4, configured entirely in CSS. `index.css` imports `tailwindcss` then
 
 ## Theming
 
-`@cratis/components` and PrimeReact run **unstyled**. `HomeComponentsProvider` passes
-`{ unstyled: true, pt: homePtPreset, ripple: true }`, and `homePtPreset` is the only source of widget
-visuals. **No PrimeReact theme stylesheet is imported anywhere, and none may be** — a baked theme
-ships literal hex values no variable can override, which is how an app for a seven-year-old quietly
-ends up wearing enterprise teal. `unstyled` makes that structurally impossible.
+Components 4 is renderer-independent. The host imports `@cratis/components/tokens` and
+`@cratis/components/styles` for stable variables and structure, but deliberately omits the optional
+baseline `theme`: `DesignSystem/useTheme` maps every `--cratis-*` colour and surface variable onto
+Varde's own `--home-*` tokens. Per-component customization uses each component's typed `pt` parts;
+the provider owns locale/messages, not renderer configuration.
 
-`DesignSystem/useTheme` applies `data-theme` and `data-surface` and injects the variable bridge at
-module load, before React's first render. Importing the module is what boots the palette; that
-import is not incidental.
+PrimeReact remains only as a direct island behind `Components/NumberInput.tsx`.
+`HomeComponentsProvider` gives that island its own `PrimeReactProvider` with
+`{ unstyled: true, pt: homePtPreset, ripple: true }`. `homePtPreset` is PrimeReact-only and must not be
+presented as a Components 4 theme. **No PrimeReact theme or Components baseline-theme stylesheet is
+imported anywhere, and neither may be** — a baked theme ships literal colours that no Varde token can
+override.
+
+`DesignSystem/useTheme` applies `data-theme` and `data-surface` and injects the Cratis/Prime variable
+bridge at module load, before React's first render. Importing the module is what boots the palette;
+that import is not incidental.
 
 ## Gates
 
 From the repository root:
 
 ```bash
-yarn compile     # tsc -b
+yarn compile     # compile.mjs → tsc -b
 yarn lint        # eslint
 yarn test        # vitest
 yarn build       # vite build → Source/Varde/wwwroot
 ```
+
+`yarn compile` still runs TypeScript's solution build. `compile.mjs` exists because Arc 22.10.4
+emits unused `@ts-expect-error` directives in generated proxies whose commands have client
+validators. It ignores only TS2578 when the reported line is that directive and the file's first
+line is Cratis's generator banner; every handwritten or different compiler diagnostic still fails.
+Do not broaden that predicate. A TS2322/TS6133 mutation in `householdPageState.ts` has proved the
+gate still goes red for real errors. Remove the wrapper when the generator stops emitting the
+obsolete directive.
 
 `wwwroot` is build output — never edit it, never commit a hand-written file into it. The build
 clears it, so anything hand-placed disappears on the next run.

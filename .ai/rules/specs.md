@@ -1,10 +1,10 @@
 ---
-applyTo: "**/when_*/**/*.cs,**/for_*/**/*.cs,**/for_*/**/*.ts,**/given/**/*.cs"
+applyTo: '**/when_*/**/*.cs,**/for_*/**/*.cs,**/for_*/**/*.ts,**/given/**/*.cs'
 paths:
-  - "**/when_*/**/*.cs"
-  - "**/for_*/**/*.cs"
-  - "**/for_*/**/*.ts"
-  - "**/given/**/*.cs"
+    - '**/when_*/**/*.cs'
+    - '**/for_*/**/*.cs'
+    - '**/for_*/**/*.ts'
+    - '**/given/**/*.cs'
 name: Specs
 description: BDD specification layout, the scenario tools, and the false-greens that make a spec look like it is working when it is not.
 ---
@@ -20,16 +20,16 @@ Specs are mandatory for every slice — Phase 2 of the workflow in [`general.md`
 
 ## Layout
 
-| Folder | Holds |
-|---|---|
-| `<Slice>/when_<behaviour>/` | specs driving the slice's command |
-| `<Slice>/for_<ReadModel>/when_<behaviour>/` | specs driving a projection |
-| `<Module>/for_<Type>/when_<behaviour>/` | specs for pure domain logic (`Progression/for_Levelling/`) |
-| `<Slice>/when_<behaviour>/given/` | shared base contexts for that folder |
+| Folder                                      | Holds                                                      |
+| ------------------------------------------- | ---------------------------------------------------------- |
+| `<Slice>/when_<behaviour>/`                 | specs driving the slice's command                          |
+| `<Slice>/for_<ReadModel>/when_<behaviour>/` | specs driving a projection                                 |
+| `<Module>/for_<Type>/when_<behaviour>/`     | specs for pure domain logic (`Progression/for_Levelling/`) |
+| `<Slice>/when_<behaviour>/given/`           | shared base contexts for that folder                       |
 
 - `when_` appears in exactly one place: the folder that names the behaviour. Everything below it is
   `and_`, `with_`, `without_`, `having_`.
-- **One `Specification` class per file**, and the class name *is* the file name, in `snake_case`.
+- **One `Specification` class per file**, and the class name _is_ the file name, in `snake_case`.
   The namespace mirrors the folder path. The folder listing is the table of contents.
 - Read `for_MemberCompletionLog/when_a_chore_is_completed/and_it_lands_in_the_members_history` aloud:
   it should be one plain English sentence about the household. Never name the mechanism —
@@ -79,12 +79,12 @@ file unreadable on its own.
 
 ## The three scenario tools
 
-| Tool | Tests | Default for |
-|---|---|---|
-| `CommandScenario<TCommand>` | authorization + validators + `Provide()` + `Handle()` + the appends | State Change slices |
-| `ReadModelScenario<TReadModel>` | projection output from a sequence of events | State View slices |
-| `EventScenario` | append semantics with no command pipeline | constraint violations |
-| `Specification` alone | a pure function | `Levelling`, `UnlockLadder`, `Balance` |
+| Tool                            | Tests                                                               | Default for                            |
+| ------------------------------- | ------------------------------------------------------------------- | -------------------------------------- |
+| `CommandScenario<TCommand>`     | authorization + validators + `Provide()` + `Handle()` + the appends | State Change slices                    |
+| `ReadModelScenario<TReadModel>` | projection output from a sequence of events                         | State View slices                      |
+| `EventScenario`                 | append semantics with no command pipeline                           | constraint violations                  |
+| `Specification` alone           | a pure function                                                     | `Levelling`, `UnlockLadder`, `Balance` |
 
 ### Command specs
 
@@ -100,7 +100,7 @@ and validation and stops — no handler, no append. A rejection spec asserts `Sh
 ```
 
 ⚠️ **This rule said `ShouldHaveValidationErrors()` — the blanket form — and that instruction did real
-damage.** The blanket assertion also passes when a *different* rule fires and when the validator
+damage.** The blanket assertion also passes when a _different_ rule fires and when the validator
 **throws**: Arc catches a throwing validator and refuses the command with a generic message, so the
 spec is green against a rule that never ran. That is not hypothetical here — it is exactly how the
 already-done-by-another rule shipped green while `IReadModels.GetInstances` was throwing
@@ -115,13 +115,13 @@ here was not updated with it, so the pattern came straight back: **seven** stood
 `ShouldHaveValidationErrorBecauseOf`, so the corpus convention was unambiguous and this file was the
 last place still teaching the old one.
 
-⚠️ **This paragraph said *nine*, and the breakdown beside it summed to seven** — the file contradicted
+⚠️ **This paragraph said _nine_, and the breakdown beside it summed to seven** — the file contradicted
 itself in adjacent sentences. Nine was a count of **grep hits**, two of which are the comment prose
 above recording the original defect. Counting lines is not counting occurrences.
 
 ⚠️ **And the seven were not the false green this section describes.** Each already carried a named
 `ShouldHaveValidationErrorFor` in a separate `[Fact]` beside it, so the blanket call was a redundant
-*third* assertion, and **no spec in this tree was asserting rejection without naming its rule.** Real,
+_third_ assertion, and **no spec in this tree was asserting rejection without naming its rule.** Real,
 and smaller than it was written up as. Settled by mutation: swapping a rule's message key for another
 in the same validator — the rule still fires, with the wrong message — left every blanket assertion
 green and turned every named one red.
@@ -166,16 +166,16 @@ on the day it runs.
   what the code does, and `CS4014` cannot see it. Always `[Fact] async Task should_…() => await …`.
 - **Assert every appended event, and every meaningful property.** AND the properties into one
   predicate; a predicate that returns `true` asserts nothing.
-- **Pin the tail.** `ShouldHaveTailSequenceNumber(n)` is what proves nothing *extra* was appended.
+- **Pin the tail.** `ShouldHaveTailSequenceNumber(n)` is what proves nothing _extra_ was appended.
   **Sequence numbers are zero-based** — one event means tail `0`, three events mean tail `2`.
 
 ### Seeding — three paths, and confusing them is a silent green
 
-| Path | What it does | Use for |
-|---|---|---|
-| `Scenario.Given.ForEventSource(id).ReadModel(instance)` | hands the pipeline a read-model instance directly | a backdrop the spec is *not* about |
-| `Scenario.Given.ForEventSource(id).Events(...)` | materializes the read models from real events | anything that depends on the projection being right |
-| `new EventScenario()` + `.Given…Events(...)` then `.EventSequence.Append(...)` | real appends against the kernel | constraint violations only |
+| Path                                                                           | What it does                                      | Use for                                             |
+| ------------------------------------------------------------------------------ | ------------------------------------------------- | --------------------------------------------------- |
+| `Scenario.Given.ForEventSource(id).ReadModel(instance)`                        | hands the pipeline a read-model instance directly | a backdrop the spec is _not_ about                  |
+| `Scenario.Given.ForEventSource(id).Events(...)`                                | materializes the read models from real events     | anything that depends on the projection being right |
+| `new EventScenario()` + `.Given…Events(...)` then `.EventSequence.Append(...)` | real appends against the kernel                   | constraint violations only                          |
 
 ⚠️ **A spec that hand-seeds its read models cannot tell you the projection works.** It asserts the
 rule against a world you built by hand, so it stays green while the projection that has to build
@@ -188,6 +188,17 @@ beside its hand-seeded sibling.
 
 Use hand-seeding for backdrop, and drive from `Events(...)` for **anything the spec is actually
 about**. A money-affecting rule gets the event-driven form, always.
+
+⚠️ **`MemberStanding` has a narrow command-scenario compatibility seam on the current Cratis
+versions.** `Cratis.Arc.Chronicle.Testing` constructs an uninitialized read model before projecting
+command-scenario events. `MemberStanding` normalizes its absent concept totals through its getters,
+so Chronicle's numeric add mapper receives a concept object and `Convert.ChangeType` throws
+`Object must implement IConvertible`. A direct `ReadModelScenario<MemberStanding>` starts from the
+schema and works, as does the live kernel. Use
+`await scenario.WithStandingFromEvents(memberId, events)` from `Source/Varde/given/` in a command
+spec: it projects the standing through the direct scenario, seeds the same raw events for every other
+read model, and pins only that projected standing. Never replace it with totals written by hand — the
+helper exists to preserve the event-driven money assertion, not weaken it.
 
 ### Projection specs
 
@@ -205,9 +216,15 @@ async Task Because() =>
 ```
 
 Assert **every** property, including `Id` and the `[SetValue]` flags, and add a spec that projects
-the creating event *alone* so the initial values are covered — that is the case a brand-new member
+the creating event _alone_ so the initial values are covered — that is the case a brand-new member
 hits on their first load, and the one where a normalising `null` default is either right or a crash.
-Feed a projection only the events it subscribes to.
+
+A child-only read model with no root scalar is the exception: Chronicle does not persist an untouched
+empty child collection, so the creating event materializes **no instance**. Assert `Instance` is null
+instead of inventing a shell document, and make production callers treat absence as empty history.
+`MemberCompletionLog` and `ChoreCompletionLog` are the worked examples; both begin with their first
+completion. Feed a projection only the events it subscribes to unless the spec is explicitly proving
+that an unrelated creating event leaves no document.
 
 ### Constraint specs
 
@@ -254,7 +271,7 @@ describe('when building the board and it holds due, done and locked chores', () 
     const groups = buildBoard([due, done, locked]);
 
     it('should sink the finished chore rather than dropping it', () => {
-        expect(groups.done.map(card => card.id)).toEqual([choreIdOf(done)]);
+        expect(groups.done.map((card) => card.id)).toEqual([choreIdOf(done)]);
     });
 });
 ```
@@ -278,9 +295,9 @@ describe('when building the board and it holds due, done and locked chores', () 
 
 ## Proving a spec can fail
 
-A passing spec proves the suite is green. It does not prove the spec *can* go red, and a spec that
+A passing spec proves the suite is green. It does not prove the spec _can_ go red, and a spec that
 cannot fail is worse than none — it converts an unchecked area into a checked-looking one. Plant the
-regression, watch the intended spec go red and check *which* one did, then edit the code back by
+regression, watch the intended spec go red and check _which_ one did, then edit the code back by
 hand. Never `git checkout`, `git stash` or `git reset` to undo it.
 
 ⚠️ **jsdom has no layout, and `checkVisibility()` answers `true` for everything** — including a
